@@ -26,7 +26,7 @@ The app provides an Instagram-like experience specifically tailored for food sha
 
 - **Frontend**: React Native (Expo)
 - **Backend**: Supabase (PostgreSQL database + Storage + Authentication)
-- **Navigation**: React Navigation (Native Stack)
+- **Navigation**: Expo Router (file-based routing)
 - **Image Handling**: Expo Image Picker & Expo Image
 - **Language**: TypeScript
 
@@ -242,18 +242,6 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 **Note**: This file is already in `.gitignore` to prevent accidentally committing your credentials.
 
-### Step 7: Update App Entry Point (if using React Navigation)
-
-The app uses React Navigation, but if your project is set up with Expo Router, you have two options:
-
-**Option A: Use App.tsx as entry point**
-
-- Update `app.json` or `package.json` to use `App.tsx` as the entry point
-
-**Option B: Adapt to Expo Router**
-
-- The navigation can be adapted to work with Expo Router if you prefer
-
 ## 🏃 Running the App
 
 ### Development Mode
@@ -283,6 +271,15 @@ npx expo run:android
 
 ```
 mobile/
+├── app/                   # Expo Router file-based routes
+│   ├── _layout.tsx       # Root layout with auth provider
+│   ├── login.tsx         # Login screen
+│   ├── signup.tsx        # Sign up screen
+│   ├── (tabs)/           # Tab navigation group
+│   │   ├── _layout.tsx   # Tabs layout
+│   │   └── index.tsx     # Feed screen (home)
+│   ├── create-post.tsx  # Create post screen
+│   └── profile.tsx      # Profile screen
 ├── src/
 │   ├── api/              # API functions for Supabase
 │   │   ├── auth.ts       # Authentication API
@@ -296,18 +293,9 @@ mobile/
 │   ├── contexts/         # React Context providers
 │   │   └── AuthContext.tsx
 │   ├── lib/              # Configuration files
-│   │   └── supabase.ts   # Supabase client
-│   ├── navigation/       # Navigation setup
-│   │   └── AppNavigator.tsx
-│   ├── screens/          # Screen components
-│   │   ├── LoginScreen.tsx
-│   │   ├── SignUpScreen.tsx
-│   │   ├── FeedScreen.tsx
-│   │   ├── CreatePostScreen.tsx
-│   │   └── ProfileScreen.tsx
+│   │   └── supabase.ts   # Supabase client (create from .example)
 │   └── types/            # TypeScript type definitions
 │       └── index.ts
-├── App.tsx               # Root app component
 └── package.json
 ```
 
@@ -372,7 +360,7 @@ For issues or questions, please refer to:
 
 - [Expo Documentation](https://docs.expo.dev/)
 - [Supabase Documentation](https://supabase.com/docs)
-- [React Navigation Documentation](https://reactnavigation.org/)
+- [Expo Router Documentation](https://docs.expo.dev/router/introduction/)
 
 ---
 
